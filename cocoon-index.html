@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>リラハート在宅クリニック — Cocoon風</title>
+    <meta name="description" content="Cocoon風 静的トップページサンプル" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Cocoon風：シンプル・読みやすさ重視 */
+      :root {
+        --accent: #2f86b5;
+        --bg: #f7fbfd;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Noto Sans JP", sans-serif;
+        background: var(--bg);
+        color: #222;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 28px auto;
+        padding: 0 16px;
+      }
+      header {
+        background: #fff;
+        border-radius: 8px;
+        padding: 18px;
+        border: 1px solid #e6eef6;
+      }
+      .site-title {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 1.4rem;
+      }
+      .site-desc {
+        font-size: 0.95rem;
+        color: #666;
+        margin-top: 6px;
+      }
+      nav {
+        margin-top: 10px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        background: #eaf6ff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      main {
+        display: flex;
+        gap: 24px;
+        margin-top: 18px;
+      }
+      .content {
+        flex: 1;
+      }
+      .sidebar {
+        width: 280px;
+      }
+      .post {
+        background: #fff;
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid #eef6fb;
+        margin-bottom: 16px;
+      }
+      .post h2 {
+        color: var(--accent);
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+      .meta {
+        font-size: 0.85rem;
+        color: #888;
+        margin-bottom: 8px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 12px;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .widget {
+        background: #fff;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #eef6fb;
+        margin-bottom: 12px;
+      }
+      footer {
+        margin-top: 22px;
+        text-align: center;
+        color: #777;
+        font-size: 0.9rem;
+      }
+      @media (max-width: 900px) {
+        main {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="site-title">リラハート在宅クリニック</div>
+        <div class="site-desc">訪問診療と家庭医療で地域の皆さまを支えます</div>
+        <nav>
+          <a href="#">ホーム</a><a href="#">お知らせ</a><a href="#">診療案内</a
+          ><a href="#">医師紹介</a><a href="#">アクセス</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="content">
+          <div class="post">
+            <h2>発熱・感染症外来について</h2>
+            <div class="meta">2025-10-01</div>
+            <p>
+              症状のある方は事前にお電話でご相談ください。時間帯を分けて診察を行います。
+            </p>
+            <p style="margin-top: 10px"><a href="#" class="btn">詳しく</a></p>
+          </div>
+
+          <div class="post">
+            <h2>診療時間のご案内</h2>
+            <div class="meta">2025-09-20</div>
+            <p>平日 9:00〜17:00 / 土曜 9:00〜12:00。日曜・祝日は休診です。</p>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="widget">
+            <h3 style="margin-bottom: 8px; color: #333">お問い合わせ</h3>
+            <p style="font-weight: 700">TEL: 000-1234-5678</p>
+            <p class="meta">受付時間：平日9:00〜17:00</p>
+          </div>
+
+          <div class="widget">
+            <h3 style="margin-bottom: 8px; color: #333">アクセス</h3>
+            <p class="meta">〒000-0000 ○○県○○市</p>
+            <div
+              style="
+                background: #eee;
+                height: 120px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #888;
+              "
+            >
+              Map
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <p>© 2025 リラハート在宅クリニック</p>
+      </footer>
+    </div>
+  </body>
+</html>

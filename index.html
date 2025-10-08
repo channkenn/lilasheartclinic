@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>リラハート在宅クリニック</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans JP", sans-serif;
+        color: #333;
+        line-height: 1.6;
+        background: #fff;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* ヘッダー */
+      header {
+        background: #fff;
+        border-bottom: 1px solid #f6b0a0;
+        padding: 1rem 0;
+      }
+      header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header h1 {
+        font-weight: 700;
+        color: #f6b0a0;
+        font-size: 1.8rem;
+      }
+      nav ul {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+      }
+      nav a {
+        color: #333;
+        font-weight: 500;
+      }
+
+      /* ヒーロー */
+      .hero {
+        background-image: url("hero-image.jpg");
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        text-align: center;
+        padding: 6rem 1rem;
+        color: #fff;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(246, 176, 160, 0.3); /* ピンクオーバーレイ */
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .hero h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+      .hero a {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: #f6b0a0;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+      .hero a:hover {
+        background: #e68a78;
+      }
+
+      /* サービス / 目的別アイコン */
+      .services {
+        background: #ffd9c0;
+        padding: 4rem 1rem;
+        text-align: center;
+      }
+      .services h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+      }
+      .services .service-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+      .service-item {
+        flex: 1 1 200px;
+        background: #fff;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .service-item img {
+        width: 64px;
+        height: 64px;
+      }
+      .service-item h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-top: 1rem;
+        color: #f6b0a0;
+      }
+      .service-item p {
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      /* お知らせ */
+      .news {
+        padding: 4rem 1rem;
+      }
+      .news h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .news-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+      .news-item {
+        flex: 1 1 300px;
+        background: #fff;
+        padding: 1rem;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        border-top: 4px solid #f6b0a0;
+      }
+      .news-item h3 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #f6b0a0;
+      }
+      .news-item p {
+        font-size: 0.95rem;
+      }
+
+      .news a {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.8rem 1.5rem;
+        background: #f6b0a0;
+        color: #fff;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+      .news a:hover {
+        background: #e68a78;
+      }
+
+      /* 病院紹介 */
+      .about {
+        padding: 4rem 1rem;
+        text-align: center;
+      }
+      .about h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #f6b0a0;
+      }
+      .about p {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1rem;
+      }
+
+      /* アクセス */
+      .access {
+        padding: 4rem 1rem;
+        background: #ffd9c0;
+        text-align: center;
+      }
+      .access h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #f6b0a0;
+      }
+      .access p {
+        margin-bottom: 0.5rem;
+      }
+      .access iframe {
+        width: 100%;
+        max-width: 800px;
+        height: 300px;
+        border: 0;
+        margin-top: 1rem;
+      }
+
+      /* フッター */
+      footer {
+        background: #fff;
+        border-top: 1px solid #f6b0a0;
+        padding: 2rem 1rem;
+        text-align: center;
+      }
+      footer p {
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+      footer a {
+        color: #f6b0a0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ヘッダー -->
+    <header>
+      <div class="container">
+        <h1>リラハート在宅クリニック</h1>
+        <nav>
+          <ul>
+            <li><a href="#">ホーム</a></li>
+            <li><a href="#">診療案内</a></li>
+            <li><a href="#">医師紹介</a></li>
+            <li><a href="#">アクセス</a></li>
+            <li><a href="#">お知らせ</a></li>
+            <li><a href="#">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="hero-content">
+        <h2>地域と共に歩む、安心の在宅医療</h2>
+        <p>リラハート在宅クリニックはご自宅での医療サポートを提供します。</p>
+        <a href="#contact">お問い合わせ</a>
+      </div>
+    </section>
+
+    <!-- サービス / 目的別アイコン -->
+    <section class="services">
+      <h2>診療内容・サービス</h2>
+      <div class="service-items">
+        <div class="service-item">
+          <img src="icon-1.png" alt="診療案内" />
+          <h3>診療案内</h3>
+          <p>内科・在宅医療・緩和ケアなどの診療科をご案内します。</p>
+        </div>
+        <div class="service-item">
+          <img src="icon-2.png" alt="外来・予約" />
+          <h3>外来・予約</h3>
+          <p>訪問診療の予約や相談窓口はこちら。</p>
+        </div>
+        <div class="service-item">
+          <img src="icon-3.png" alt="医師紹介" />
+          <h3>医師紹介</h3>
+          <p>リラハート在宅クリニックの医師・スタッフをご紹介。</p>
+        </div>
+        <div class="service-item">
+          <img src="icon-4.png" alt="アクセス" />
+          <h3>アクセス</h3>
+          <p>所在地・交通アクセス・駐車場のご案内。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- お知らせ -->
+    <section class="news">
+      <h2>お知らせ</h2>
+      <div class="news-items">
+        <div class="news-item">
+          <h3>休診のお知らせ</h3>
+          <p>2025年10月15日（水）は臨時休診となります。</p>
+        </div>
+        <div class="news-item">
+          <h3>訪問診療拡充のお知らせ</h3>
+          <p>地域のご要望に応え、訪問診療を拡大いたしました。</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 2rem">
+        <a href="#">過去のお知らせを見る</a>
+      </div>
+    </section>
+
+    <!-- 病院紹介 -->
+    <section class="about">
+      <h2>リラハート在宅クリニックについて</h2>
+      <p>
+        リラハート在宅クリニックは、地域の皆さまに信頼される在宅医療を目指しています。専門医による訪問診療と相談体制で、ご自宅で安心して医療を受けられる環境を整えています。
+      </p>
+    </section>
+
+    <!-- アクセス -->
+    <section class="access">
+      <h2>アクセス</h2>
+      <p>〒○○○-○○○○ ○○県○○市○○町1-2-3</p>
+      <p>TEL: 000-1234-5678</p>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18..."
+        allowfullscreen=""
+        loading="lazy"
+      ></iframe>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+      <p>© 2025 リラハート在宅クリニック</p>
+      <p><a href="#">プライバシーポリシー</a></p>
+    </footer>
+  </body>
+</html>
